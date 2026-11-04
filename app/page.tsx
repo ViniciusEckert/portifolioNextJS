@@ -37,6 +37,24 @@ export default function Home() {
     sound.current = audio;
   }, []);
 
+  useEffect(() => {
+  // [quando em ms, arquivo em public/, volume de 0 a 1]
+  const sounds: [number, string, number][] = [
+    [0, "/typing.mp3", 0.4],
+    [900, "/boot.mp3", 0.5],
+    [1800, "/blip.mp3", 0.3],
+  ];
+
+  const timers = sounds.map(([ms, src, vol]) =>
+    setTimeout(() => {
+      const a = new Audio(src);
+      a.volume = vol;
+      a.play();
+    }, ms)
+  );
+
+  return () => timers.forEach(clearTimeout);
+}, []);
   function slash(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
