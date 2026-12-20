@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+let hasStarted = false;
+
 const step = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 const hud = [
@@ -26,6 +28,7 @@ export default function Home() {
   const router = useRouter();
   // 0 parado | 1 risco | 2-3 título partido | 4 tela esmaecendo
   const [phase, setPhase] = useState(0);
+  const [started, setStarted] = useState(hasStarted);
   const cut = phase >= 2;
 
   const sound = useRef<HTMLAudioElement | null>(null);
@@ -38,25 +41,30 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-  // [quando em ms, arquivo em public/, volume de 0 a 1]
-  const sounds: [number, string, number][] = [
-    [0, "/typing.mp3", 0.4],
-    [900, "/boot.mp3", 0.5],
-    [1800, "/blip.mp3", 0.3],
-  ];
+    if (!started) return;
 
-  const timers = sounds.map(([ms, src, vol]) =>
-    setTimeout(() => {
-      const a = new Audio(src);
-      a.volume = vol;
-      a.play();
-    }, ms)
-  );
+    // [quando em ms, arquivo em public/, volume de 0 a 1]
+    const sounds: [number, string, number][] = [
+      [0, "/typing.mp3", 0.4],
+      [900, "/boot.mp3", 0.5],
+      [1800, "/blip.mp3", 0.3],
+      [2100, "/blip.mp3", 0.3],
+    ];
 
-  return () => timers.forEach(clearTimeout);
-}, []);
+    const timers = sounds.map(([ms, src, vol]) =>
+      setTimeout(() => {
+        const a = new Audio(src);
+        a.volume = vol;
+        a.play();
+      }, ms),
+    );
+
+    return () => timers.forEach(clearTimeout);
+  }, [started]);
+
   function slash(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
     e.preventDefault();
     if (phase > 0) return;
 
@@ -82,12 +90,37 @@ export default function Home() {
     <section className="relative isolate pb-8 pt-6 sm:pt-16">
       <style>{"body > header { display: none; }"}</style>
       <div
-        style={{ opacity: phase >= 4 ? 0 : 1, transition: "opacity 300ms ease-in" }}
+        className={started ? "" : "gate-pending"}
+        style={{
+          opacity: phase >= 4 ? 0 : 1,
+          transition: "opacity 300ms ease-in",
+        }}
       >
+        {!started && (
+          <button
+            type="button"
+            autoFocus
+            onClick={() => {
+              hasStarted = true;
+              setStarted(true);
+            }}
+            className="gate fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-deep/80 outline-none"
+          >
+            <span className="glow font-pixel text-2xl tracking-widest text-pink">
+              PRESS START
+            </span>
+            <span className="blink font-mono text-xs text-muted">
+              clique ou aperte Enter
+            </span>
+          </button>
+        )}
         <div className="sun" aria-hidden="true" />
 
         <p className="font-pixel text-xs tracking-wide text-cyan">
-          <span className="type" style={{ "--w": "18ch" } as React.CSSProperties}>
+          <span
+            className="type"
+            style={{ "--w": "18ch" } as React.CSSProperties}
+          >
             INITIALIZING...
           </span>
         </p>
@@ -151,24 +184,43 @@ export default function Home() {
           </span>
         </h1>
 
-        <p className="line mt-4 font-pixel text-sm tracking-widest text-red sm:text-base" style={step(4)}>
+        <p
+          className="line mt-4 font-pixel text-sm tracking-widest text-red sm:text-base"
+          style={step(4)}
+        >
           FULL STACK DEVELOPER
         </p>
 
-        <p className="line mt-6 max-w-lg leading-relaxed text-muted" style={step(5)}>
-          Construo aplicações web completas, da API em Node.js à interface em React e Next.js. Sou
-          técnico em Análise e Desenvolvimento de Sistemas pelo SENAI e estudante de Engenharia de
-          Software, em busca da primeira vaga como desenvolvedor júnior.
+        <p
+          className="line mt-6 max-w-lg leading-relaxed text-muted"
+          style={step(5)}
+        >
+          Construo aplicações web completas, da API em Node.js à interface em
+          React e Next.js. Sou técnico em Análise e Desenvolvimento de Sistemas
+          pelo SENAI e estudante de Engenharia de Software, em busca da primeira
+          vaga como desenvolvedor júnior.
         </p>
 
         <div className="line mt-8 flex flex-wrap gap-4" style={step(6)}>
-          <Link href="/projects" onClick={(e) => slash(e, "/projects")} className="btn btn-solid">
+          <Link
+            href="/projects"
+            onClick={(e) => slash(e, "/projects")}
+            className="btn btn-solid"
+          >
             PROJECTS
           </Link>
-          <Link href="/about" onClick={(e) => slash(e, "/about")} className="btn">
+          <Link
+            href="/about"
+            onClick={(e) => slash(e, "/about")}
+            className="btn"
+          >
             ABOUT ME
           </Link>
-          <Link href="/contact" onClick={(e) => slash(e, "/contact")} className="btn">
+          <Link
+            href="/contact"
+            onClick={(e) => slash(e, "/contact")}
+            className="btn"
+          >
             CONTACT
           </Link>
         </div>

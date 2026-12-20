@@ -356,3 +356,13 @@ main:has(.login-screen) { z-index: 45; }
 @media (prefers-reduced-motion: reduce) {
   .login-screen { display: none; }
 }
+
+/* Tela de início: congela as animações até o clique */
+.gate-pending .line,
+.gate-pending .type {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate { display: none; }
+}
