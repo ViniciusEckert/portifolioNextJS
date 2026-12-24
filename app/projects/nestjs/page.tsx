@@ -7,7 +7,7 @@ import Link from "next/link";
 const roadmap: [string, boolean][] = [
   ["NestJS + TypeScript", true],
   ["Prisma 7 + PostgreSQL", true],
-  ["Autenticação JWT", false],
+  ["Autenticação JWT", true],
   ["CRUD de contatos, conversas e mensagens com Swagger", false],
   ["Webhook e notificações por WebSocket", false],
   ["Testes de integração", false],
@@ -17,9 +17,8 @@ const roadmap: [string, boolean][] = [
 ];
 
 // Tecnologias já em uso. Quando uma planejada for implementada, mova para cá.
-const stack = ["NestJS", "TypeScript", "Prisma", "PostgreSQL"];
+const stack = ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "JWT"];
 const planned = [
-  "JWT",
   "Swagger",
   "Socket.io",
   "Jest",
