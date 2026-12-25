@@ -9,7 +9,7 @@ const roadmap: [string, boolean][] = [
   ["Prisma 7 + PostgreSQL", true],
   ["Autenticação JWT", true],
   ["CRUD de contatos, conversas e mensagens com Swagger", true],
-  ["Webhook e notificações por WebSocket", false],
+  ["Webhook e notificações por WebSocket", true],
   ["Testes de integração", false],
   ["Docker e docker-compose", false],
   ["Cache com Redis", false],
@@ -17,9 +17,8 @@ const roadmap: [string, boolean][] = [
 ];
 
 // Tecnologias já em uso. Quando uma planejada for implementada, mova para cá.
-const stack = ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "JWT", "Swagger"];
+const stack = ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "JWT", "Swagger", "Socket.io"];
 const planned = [
-  "Socket.io",
   "Jest",
   "Supertest",
   "Docker",
